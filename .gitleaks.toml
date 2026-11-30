@@ -1,0 +1,17 @@
+title = "Gitleaks Configuration for OWASP Juice Shop"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Exclude intentional training secrets/keys part of OWASP Juice Shop challenges and static test fixtures"
+paths = [
+  '''encryptionkeys/.*''',
+  '''data/static/.*''',
+  '''config/.*\.yml''',
+  '''test/.*''',
+  '''cypress/.*''',
+  '''frontend/src/assets/.*''',
+  '''ftp/.*''',
+  '''lib/insecurity\.ts'''
+]

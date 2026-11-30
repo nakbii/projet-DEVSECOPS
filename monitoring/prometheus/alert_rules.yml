@@ -1,0 +1,38 @@
+groups:
+  - name: juice_shop_alerts
+    rules:
+      - alert: JuiceShopDown
+        expr: up{job="juice-shop"} == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Instance OWASP Juice Shop hors-ligne"
+          description: "L'application Juice Shop ({{ $labels.instance }}) ne répond plus au scrape Prometheus depuis plus de 30 secondes."
+
+      - alert: HighHttp5xxErrorRate
+        expr: rate(http_requests_count{status_code="5XX"}[5m]) > 0.5
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Taux élevé d'erreurs HTTP 5XX sur Juice Shop"
+          description: "Un taux anormal d'erreurs serveur (5XX) est détecté sur les 5 dernières minutes."
+
+      - alert: HighMemoryUsage
+        expr: process_resident_memory_bytes{job="juice-shop"} > 500 * 1024 * 1024
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Consommation mémoire élevée (> 500 Mo)"
+          description: "Le processus Node.js de Juice Shop consomme plus de 500 Mo de RAM."
+
+      - alert: FileUploadErrorsDetected
+        expr: increase(file_upload_errors[5m]) > 3
+        for: 1m
+        labels:
+          severity: info
+        annotations:
+          summary: "Échecs multiples d'upload de fichiers"
+          description: "Plus de 3 erreurs d'upload de fichiers détectées en 5 minutes (potentielle tentative d'exploitation)."
