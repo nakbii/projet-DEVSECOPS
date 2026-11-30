@@ -69,16 +69,16 @@ jobs:
           cp coverage/server-tests/lcov.info server-lcov.info || true
 
       - name: "Run SonarCloud Scan"
-        if: ${{ secrets.SONAR_TOKEN != '' }}
-        uses: SonarSource/sonarcloud-github-action@v4
-        continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        if: env.SONAR_TOKEN != ''
+        uses: SonarSource/sonarcloud-github-action@v4
+        continue-on-error: true
         with:
           args: >
-            -Dsonar.organization=${{ secrets.SONAR_ORGANIZATION || 'your-sonarcloud-org' }}
-            -Dsonar.projectKey=${{ secrets.SONAR_PROJECT_KEY || 'your-sonarcloud-project-key' }}
+            -Dsonar.organization=${{ secrets.SONAR_ORGANIZATION }}
+            -Dsonar.projectKey=${{ secrets.SONAR_PROJECT_KEY }}
 
   # =========================================================================
   # 3. SCA & DOCKERFILE MISCONFIGURATION SCAN (Trivy FS & Config)
