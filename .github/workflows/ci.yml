@@ -11,6 +11,7 @@ on:
       - 'screenshots/**'
     tags-ignore:
       - '*'
+      # keep in sync with package.json
   pull_request:
     paths-ignore:
       - '*.md'
